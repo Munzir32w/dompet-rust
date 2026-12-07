@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4"><meta name="description" content="Catat pemasukan dan pengeluaran pribadi dengan mudah.">
+  <title>Dompet — Catatan Keuangan</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-icon">D</span><span>dompet<span class="brand-dot">.</span></span></a><span class="today" id="today"></span></header>
+    <section class="intro"><p class="eyebrow">KEUANGAN PRIBADI</p><h1>Uangmu, lebih <em>terkendali.</em></h1><p>Catat setiap pemasukan dan pengeluaran. Sedikit demi sedikit, makin jelas.</p></section>
+    <section class="summary-grid" aria-label="Ringkasan keuangan">
+      <article class="summary-card balance-card"><span class="card-label">Saldo bersih</span><strong id="balance">Rp0</strong><span class="card-foot">Pemasukan dikurangi pengeluaran</span><span class="coin-art" aria-hidden="true">◉</span></article>
+      <article class="summary-card"><span class="card-label">Pemasukan</span><strong id="income" class="positive">Rp0</strong><span class="card-foot">Total semua pemasukan</span></article>
+      <article class="summary-card"><span class="card-label">Pengeluaran</span><strong id="expense" class="negative">Rp0</strong><span class="card-foot">Total semua pengeluaran</span></article>
+    </section>
+    <section class="content-grid">
+      <section class="panel form-panel"><div class="section-heading"><div><p class="eyebrow">TRANSAKSI BARU</p><h2>Tambah catatan</h2></div><span class="sparkle">✳</span></div>
+        <form id="transaction-form">
+          <label>Jenis transaksi<select name="kind" id="kind"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+          <label>Deskripsi<input name="description" placeholder="Contoh: Belanja mingguan" maxlength="100" required></label>
+          <div class="form-row"><label>Nominal (Rp)<input name="amount" type="number" min="1" step="1" placeholder="50000" required></label><label>Tanggal<input name="date" id="date" type="date" required></label></div>
+          <label>Kategori<select name="category" id="category"><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Kesehatan</option><option>Gaji</option><option>Freelance</option><option>Hadiah</option><option>Lainnya</option></select></label>
+          <button class="submit-button" type="submit"><span>+</span> Simpan transaksi</button><p class="form-message" id="form-message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel transactions-panel"><div class="section-heading list-heading"><div><p class="eyebrow">AKTIVITAS TERBARU</p><h2>Riwayat transaksi</h2></div><span class="count-pill" id="count">0 catatan</span></div>
+        <div id="transactions" class="transactions-list"><div class="loading">Memuat transaksi…</div></div>
+      </section>
+    </section>
+    <footer>Data tersimpan di database lokal aplikasi ini. <span>DOMPET · RUST</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
